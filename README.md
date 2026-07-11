@@ -1,36 +1,72 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# PipelineIQ
 
-## Getting Started
+> Sales pipeline forecasting for lean B2B teams that need deal tracking, weighted revenue, ownership, and exportable views.
 
-First, run the development server:
+![PipelineIQ dashboard preview](public/og-image.svg)
+
+**Live demo:** deploy this repository to Vercel or Netlify and set `NEXT_PUBLIC_APP_URL` to the deployed URL.
+
+## Features
+
+- Email/password auth with bcrypt hashing and httpOnly session cookies.
+- SQLite persistence for users, sessions, deals, and audit events.
+- Role-aware access: admin, member, and viewer.
+- Full deal CRUD with shared Zod validation and row-level authorization.
+- Search, stage filter, stable sorting, empty states, and CSV export.
+- Responsive dashboard with mobile card layout and desktop table layout.
+- SEO basics: canonical metadata, OpenGraph image, robots.txt, sitemap.xml, JSON-LD, and docs route.
+
+## Tech Stack
+
+Next.js App Router, TypeScript strict, React, Tailwind CSS, SQLite via `node:sqlite`, bcryptjs, Zod, Vitest, GitHub Actions.
+
+## Quick Start
 
 ```bash
+git clone https://github.com/you/pipelineiq
+cd pipelineiq
+cp .env.example .env
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open `http://localhost:3000`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Demo Credentials
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Use `demo@pipelineiq.dev` / `demo1234`.
 
-## Learn More
+## Environment Variables
 
-To learn more about Next.js, take a look at the following resources:
+| Variable | Description |
+| --- | --- |
+| `DATABASE_URL` | SQLite path. Example: `file:./data/pipelineiq.sqlite`. |
+| `NEXT_PUBLIC_APP_URL` | Absolute app URL for canonical links, sitemap, and social cards. |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Architecture
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+See [docs/architecture.md](docs/architecture.md) for the data model, auth flow, and trade-offs. API details live in [docs/api.md](docs/api.md).
 
-## Deploy on Vercel
+## Testing
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run lint
+npm run typecheck
+npm run test
+npm run build
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Roadmap
+
+- [x] Authenticated CRM dashboard
+- [x] Deal CRUD, search, filter, sort, and CSV export
+- [x] Audit log and role checks
+- [ ] Password reset email delivery
+- [ ] OAuth provider through Auth.js
+- [ ] Playwright critical-path test
+
+## License
+
+MIT - see [LICENSE](LICENSE).
+
+Built for Digital Heroes digitalheroesco.com training task.

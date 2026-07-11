@@ -1,8 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f6f5f0;
+  --foreground: #16211d;
 }
 
 @theme inline {
@@ -12,15 +12,103 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  border-radius: 4px;
+}
+
+button,
+a {
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease;
+}
+
+input,
+select,
+textarea {
+  background: white;
+  outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  border-color: #557a68;
+  box-shadow: 0 0 0 3px rgba(85, 122, 104, 0.18);
+}
+
+.field {
+  display: grid;
+  gap: 0.45rem;
+  color: #495850;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  min-height: 2.75rem;
+  border: 1px solid #d8d2c1;
+  padding: 0.65rem 0.75rem;
+  color: #16211d;
+  font-weight: 500;
+}
+
+.field textarea {
+  min-height: 5.5rem;
+  resize: vertical;
+}
+
+.primary-button,
+.secondary-button,
+.icon-button {
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.primary-button {
+  display: inline-flex;
+  background: #13382f;
+  color: white;
+  padding: 0 1rem;
+}
+
+.primary-button:hover {
+  background: #1f5a4b;
+}
+
+.primary-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.secondary-button {
+  display: inline-flex;
+  border: 1px solid #d8d2c1;
+  padding: 0 0.85rem;
+  color: #13382f;
+}
+
+.secondary-button:hover,
+.icon-button:hover {
+  background: #edf1ed;
+}
+
+.icon-button {
+  display: inline-flex;
+  width: 2.5rem;
+  border: 1px solid #d8d2c1;
+  color: #13382f;
 }
