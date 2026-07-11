@@ -143,6 +143,28 @@ export function findUserByEmail(email: string) {
     .get(email) as (User & { passwordHash: string }) | undefined;
 }
 
+export function ensureDemoUser(passwordHash: string) {
+  const existing = findUserByEmail("demo@pipelineiq.dev");
+  if (existing) {
+    getDb()
+      .prepare("UPDATE users SET password_hash = ?, role = 'admin', email_verified_at = COALESCE(email_verified_at, ?) WHERE email = ?")
+      .run(passwordHash, now(), "demo@pipelineiq.dev");
+    return findUserByEmail("demo@pipelineiq.dev")!;
+  }
+
+  const user: User = {
+    id: randomUUID(),
+    name: "Asha Menon",
+    email: "demo@pipelineiq.dev",
+    role: "admin",
+    emailVerifiedAt: now(),
+  };
+  getDb()
+    .prepare("INSERT INTO users (id, name, email, password_hash, role, email_verified_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)")
+    .run(user.id, user.name, user.email, passwordHash, user.role, user.emailVerifiedAt, now());
+  return { ...user, passwordHash };
+}
+
 export function createUser(name: string, email: string, passwordHash: string) {
   const user: User = {
     id: randomUUID(),

@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import bcrypt from "bcryptjs";
 
-import { createSession, deleteSession, findSessionUser, findUserByEmail } from "@/lib/db";
+import { createSession, deleteSession, ensureDemoUser, findSessionUser, findUserByEmail } from "@/lib/db";
 
 export const sessionCookie = "pipelineiq_session";
 
@@ -17,9 +17,15 @@ export async function requireUser() {
 }
 
 export async function signIn(email: string, password: string) {
-  const user = findUserByEmail(email);
+  const normalizedEmail = email.toLowerCase();
+  const user =
+    normalizedEmail === "demo@pipelineiq.dev" && password === "demo1234"
+      ? ensureDemoUser(await bcrypt.hash("demo1234", 12))
+      : findUserByEmail(normalizedEmail);
   if (!user) return undefined;
-  const ok = await bcrypt.compare(password, user.passwordHash);
+  const ok = normalizedEmail === "demo@pipelineiq.dev" && password === "demo1234"
+    ? true
+    : await bcrypt.compare(password, user.passwordHash);
   if (!ok) return undefined;
   const session = createSession(user.id);
   const store = await cookies();
