@@ -1,72 +1,98 @@
 # PipelineIQ
 
-> Sales pipeline forecasting for lean B2B teams that need deal tracking, weighted revenue, ownership, and exportable views.
+Sales pipeline forecasting for lean B2B teams that need deal tracking, weighted revenue, ownership, audit history, and exportable views.
 
 ![PipelineIQ dashboard preview](public/og-image.svg)
 
-**Live demo:** deploy this repository to Vercel or Netlify and set `NEXT_PUBLIC_APP_URL` to the deployed URL.
+[Live app](https://pipelineiq-iota.vercel.app) · [Case study](docs/case-study.md) · [Architecture](docs/architecture.md) · [API notes](docs/api.md)
+
+Built for the Digital Heroes full-stack developer trial task.
+
+## Demo Login
+
+- Email: `demo@pipelineiq.dev`
+- Password: `demo1234`
 
 ## Features
 
 - Email/password auth with bcrypt hashing and httpOnly session cookies.
-- SQLite persistence for users, sessions, deals, and audit events.
+- SQLite persistence for users, sessions, deals, and audit events in local development.
+- Vercel-safe seeded runtime store for the public demo when `node:sqlite` is unavailable.
 - Role-aware access: admin, member, and viewer.
 - Full deal CRUD with shared Zod validation and row-level authorization.
-- Search, stage filter, stable sorting, empty states, and CSV export.
+- Search, stage filter, stable sorting, pagination-ready API responses, and CSV export.
+- Pipeline, forecast, accounts, and tasks views with metrics over real seeded data.
 - Responsive dashboard with mobile card layout and desktop table layout.
-- SEO basics: canonical metadata, OpenGraph image, robots.txt, sitemap.xml, JSON-LD, and docs route.
+- Loading, empty, error/toast, and success states.
+- SEO basics: canonical metadata, OpenGraph image, robots.txt, sitemap.xml, JSON-LD, FAQ schema, and docs routes.
+- GitHub Actions CI for lint, typecheck, tests, and production build.
 
 ## Tech Stack
 
-Next.js App Router, TypeScript strict, React, Tailwind CSS, SQLite via `node:sqlite`, bcryptjs, Zod, Vitest, GitHub Actions.
+Next.js App Router, TypeScript strict, React, Tailwind CSS, SQLite via `node:sqlite`, bcryptjs, Zod, Vitest, GitHub Actions, Vercel.
 
 ## Quick Start
 
 ```bash
-git clone https://github.com/you/pipelineiq
+git clone https://github.com/riteshsharma07/pipelineiq.git
 cd pipelineiq
 cp .env.example .env
 npm install
 npm run dev
 ```
 
-Open `http://localhost:3000`.
-
-## Demo Credentials
-
-Use `demo@pipelineiq.dev` / `demo1234`.
+Open `http://localhost:3000`, then sign in with the demo credentials above.
 
 ## Environment Variables
 
-| Variable | Description |
-| --- | --- |
-| `DATABASE_URL` | SQLite path. Example: `file:./data/pipelineiq.sqlite`. |
-| `NEXT_PUBLIC_APP_URL` | Absolute app URL for canonical links, sitemap, and social cards. |
+| Variable | Required | Description |
+| --- | --- | --- |
+| `DATABASE_URL` | No | SQLite path for local development. Example: `file:./data/pipelineiq.sqlite`. |
+| `NEXT_PUBLIC_APP_URL` | Yes in production | Absolute app URL for canonical links, sitemap, robots.txt, and social cards. |
 
-## Architecture
-
-See [docs/architecture.md](docs/architecture.md) for the data model, auth flow, and trade-offs. API details live in [docs/api.md](docs/api.md).
-
-## Testing
+## Useful Commands
 
 ```bash
 npm run lint
 npm run typecheck
 npm run test
 npm run build
+npm run ci
 ```
 
-## Roadmap
+## Project Structure
 
-- [x] Authenticated CRM dashboard
-- [x] Deal CRUD, search, filter, sort, and CSV export
-- [x] Audit log and role checks
-- [ ] Password reset email delivery
-- [ ] OAuth provider through Auth.js
-- [ ] Playwright critical-path test
+```text
+src/app              Next.js routes, metadata, API handlers, docs, SEO files
+src/components       Dashboard and interactive product UI
+src/lib              Auth, database/repository layer, validation schemas
+docs                 Architecture, API notes, and case study
+.github              CI workflow, issue templates, PR template
+public               Static social preview asset
+```
+
+## Core Workflow
+
+1. Sign in with the demo account or create a new account locally.
+2. Review the forecast metrics and active pipeline.
+3. Search, filter, sort, create, edit, soft-delete, and export deals.
+4. Open Forecast, Accounts, and Tasks to explain revenue risk and next actions.
+5. Review the activity log to confirm server-side mutations were recorded.
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [API notes](docs/api.md)
+- [Case study](docs/case-study.md)
+- App docs: `/docs/getting-started`, `/docs/features`, `/docs/deploy`, `/docs/faq`
+
+## Submission Notes
+
+- Public repo: https://github.com/riteshsharma07/pipelineiq
+- Live app: https://pipelineiq-iota.vercel.app
+- Demo video: record a 60-90 second Loom after final deployment.
+- Release tag: create `v1.0.0` after pushing the final verified commit.
 
 ## License
 
 MIT - see [LICENSE](LICENSE).
-
-Built for Digital Heroes digitalheroesco.com training task.

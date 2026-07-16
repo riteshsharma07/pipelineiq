@@ -227,7 +227,10 @@ export function Dashboard() {
           <div className="flex flex-col justify-between bg-[#13382f] px-6 py-8 text-white sm:px-10 lg:px-14">
             <nav className="flex items-center justify-between">
               <span className="text-lg font-semibold">PipelineIQ</span>
-              <a className="text-sm text-[#bce6d5]" href="/docs/getting-started">Docs</a>
+              <div className="flex items-center gap-4 text-sm text-[#bce6d5]">
+                <a href="/docs/getting-started">Docs</a>
+                <a href="https://github.com/riteshsharma07/pipelineiq">GitHub</a>
+              </div>
             </nav>
             <div className="max-w-3xl py-14">
               <p className="mb-5 text-sm font-semibold uppercase tracking-[0.18em] text-[#8ddfbf]">B2B sales pipeline CRM</p>
@@ -235,6 +238,10 @@ export function Dashboard() {
               <p className="mt-6 max-w-2xl text-lg leading-8 text-[#d7eee5]">
                 Track contacts, weighted value, next steps, ownership, activity history, and board-level forecast risk with a real database and secure sessions.
               </p>
+              <div className="mt-8 flex flex-wrap gap-3">
+                <a className="primary-button bg-white text-[#13382f]" href="#login">Open demo</a>
+                <a className="secondary-button border-white/30 text-white" href="/docs/features">Read features</a>
+              </div>
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
               {["Pipeline board", "Forecast analytics", "Task command center"].map((item) => (
@@ -245,7 +252,7 @@ export function Dashboard() {
               ))}
             </div>
           </div>
-          <div className="flex items-center justify-center px-6 py-10">
+          <div id="login" className="flex items-center justify-center px-6 py-10">
             <form onSubmit={submitAuth} className="w-full max-w-md border border-[#d8d2c1] bg-white p-6 shadow-sm">
               <div className="mb-6 flex rounded-md border border-[#d8d2c1] p-1">
                 {(["login", "register"] as const).map((mode) => (
@@ -264,6 +271,7 @@ export function Dashboard() {
               <label className="field">Password<input type="password" value={auth.password} onChange={(event) => setAuth({ ...auth, password: event.target.value })} /></label>
               <button className="primary-button mt-5 w-full" disabled={saving}>{saving ? <Loader2 className="size-4 animate-spin" /> : <ShieldCheck className="size-4" />}{authMode === "login" ? "Open dashboard" : "Create workspace"}</button>
               <button type="button" className="mt-3 h-11 w-full border border-[#d8d2c1] text-sm font-semibold" onClick={() => setAuth({ name: "", email: "demo@pipelineiq.dev", password: "demo1234" })}>Use demo@pipelineiq.dev / demo1234</button>
+              <p className="mt-4 text-xs leading-5 text-[#607067]">Local development uses SQLite. Production demo requests use the same repository layer with a seeded runtime store when SQLite is unavailable.</p>
               {toast && <p className="mt-4 text-sm text-[#8f3d28]">{toast}</p>}
             </form>
           </div>

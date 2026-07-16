@@ -25,14 +25,14 @@ export const metadata: Metadata = {
     description: "A focused CRM for deal tracking, weighted forecasting, and revenue operations review.",
     url: "/",
     siteName: "PipelineIQ",
-    images: [{ url: "/og-image.svg", width: 1200, height: 630, alt: "PipelineIQ dashboard preview" }],
+    images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: "PipelineIQ dashboard preview" }],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "PipelineIQ | Sales Pipeline Forecasting CRM",
     description: "Track B2B deals, forecast revenue, and keep sales follow-up sharp.",
-    images: ["/og-image.svg"],
+    images: ["/opengraph-image"],
   },
 };
 
